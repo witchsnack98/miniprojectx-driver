@@ -16,6 +16,11 @@ Route::middleware('user.auth')->group(function () {
     Route::post('/reservation/cancel', [UserReservationController::class, 'cancel'])->name('reservation.cancel');
     Route::get('/my/upcoming', [UserReservationController::class, 'myUpcoming'])->name('reservation.upcoming');
     Route::get('/my/history', [UserReservationController::class, 'myHistory'])->name('reservation.history');
+
+
+    Route::get('/driver', [DriverTripController::class, 'index'])->name('driver.trip-list');
+    Route::post('/driver/{id}/receive', [DriverTripController::class, 'receiveJob'])->name('drivers.receive');
+    Route::get('/drivers/scan/{id}', [DriverTripController::class, 'show'])->name('drivers.details');
 });
 
 
@@ -26,6 +31,8 @@ Route::middleware('user.auth')->group(function () {
 Route::middleware('user.guest')->group(function () {
     Route::get('/login', [UserLoginController::class, 'loginPage'])->name('auth.user-login');
     Route::post('/login', [UserLoginController::class, 'login'])->name('auth.user-login.post');
+
+    
 });
 Route::post('/logout', [UserLoginController::class, 'logout'])
     ->middleware('user.auth')
@@ -42,5 +49,8 @@ Route::post('/driver/logout', [EmployeeLoginController::class, 'logout'])
 
 // Driver Area (requires employee auth + driver position)
 Route::middleware('employee.auth')->group(function () {
-    Route::get('/driver', [DriverTripController::class, 'tripListPage'])->name('driver.trip-list');
+    // Route::get('/driver', [DriverTripController::class, 'tripListPage'])->name('driver.trip-list');
+    
+    // Route::post('/driver/{id}/receive', [DriverTripController::class, 'receiveJob'])->name('drivers.receive');
+    // Route::get('/drivers/scan/{id}', [DriverTripController::class, 'show'])->name('drivers.details');
 });
